@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  exaplay-api:
+    build: .
+    image: exaplay-api:latest
+    environment:
+      EXAPLAY_HOST: ${EXAPLAY_HOST}
+      EXAPLAY_TCP_PORT: ${EXAPLAY_TCP_PORT}
+      EXAPLAY_OSC_ENABLE: ${EXAPLAY_OSC_ENABLE:-false}
+      EXAPLAY_OSC_PREFIX: ${EXAPLAY_OSC_PREFIX:-exaplay}
+      EXAPLAY_OSC_LISTEN: ${EXAPLAY_OSC_LISTEN:-0.0.0.0:8000}
+      API_KEY: ${API_KEY}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-}
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
